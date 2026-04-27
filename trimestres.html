@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolha o Trimestre - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .trimestres-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        .trimestres-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .trimestre-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 50px 70px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .trimestre-btn:hover {
+            transform: translateY(-10px) scale(1.02);
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+        }
+        .trimestre-btn span {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">&#8592; Voltar ao Início</a>
+
+    <div class="trimestres-container">
+        <h1 class="page-title" id="materiaTitle">Matéria</h1>
+        <p class="page-subtitle">Selecione qual trimestre você deseja acessar para ver as atividades:</p>
+
+        <div class="trimestres-grid">
+            <a href="#" class="trimestre-btn" id="btnT1">
+                1º Trimestre
+                <span>Acessar Atividades</span>
+            </a>
+            <a href="#" class="trimestre-btn" id="btnT2">
+                2º Trimestre
+                <span>Acessar Atividades</span>
+            </a>
+            <a href="#" class="trimestre-btn" id="btnT3">
+                3º Trimestre
+                <span>Acessar Atividades</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Lê qual matéria foi clicada na URL (ex: trimestres.html?materia=matematica)
+        const urlParams = new URLSearchParams(window.location.search);
+        let materia = urlParams.get('materia');
+        
+        if (!materia) {
+            materia = 'index'; 
+        }
+
+        // Títulos formatados
+        const titulos = {
+            'matematica': 'Matemática',
+            'humanas': 'Humanas',
+            'naturezas': 'Naturezas',
+            'linguagens': 'Linguagens',
+            'iot': 'Internet das Coisas (IoT)',
+            'banco-de-dados': 'Banco de Dados',
+            'modelagem': 'Modelagem de Sistemas'
+        };
+
+        // Altera o título da página
+        document.getElementById('materiaTitle').textContent = titulos[materia] || 'Matéria';
+
+        // Configura os links dos botões para ir para a página da matéria e rolar até o trimestre certo (usando #)
+        document.getElementById('btnT1').href = materia + '.html#trimestre1';
+        document.getElementById('btnT2').href = materia + '.html#trimestre2';
+        document.getElementById('btnT3').href = materia + '.html#trimestre3';
+    </script>
+</body>
+</html>

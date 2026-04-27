@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="index.html" class="back-btn">&#8592; Voltar ao Início</a>
+
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="trimestres.html?materia=banco-de-dados">Banco de Dados</a></li>
+                <li><a href="trimestres.html?materia=modelagem">Modelagem de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="page-header">
+        <h1 class="page-title">Internet das Coisas (IoT)</h1>
+        <p class="page-subtitle">Acompanhe as minhas atividades e projetos realizados na disciplina de IoT durante o 3º ano.</p>
+    </header>
+
+    <!-- 1º Trimestre -->
+    <h2 id="trimestre1" class="section-title text-center" style="margin-top: 60px;">1º Trimestre</h2>
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="imagens/granpri.png" alt="Capa da Atividade" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Gran Prix SENAI</h2>
+                <p class="section-text">
+                    Para esta atividade do Grand Prix Hackathon, desenvolvi o Lean Canvas de uma solução inovadora focada em segurança cibernética para smart glasses em ambientes industriais. O projeto aborda o problema real do vazamento de dados sensíveis em dispositivos vestíveis, propondo um sistema de autenticação contínua e proteção por IA que bloqueia acessos indevidos em tempo real. Durante o processo, aprendi a estruturar um modelo de negócio completo, analisando desde a viabilidade financeira (custos de infraestrutura e certificações ISO) até a proposta de valor para gigantes como a Petrobras.
+                </p>
+                <a href="https://canva.link/ikxfk7c9had33jb" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2º Trimestre -->
+    <h2 id="trimestre2" class="section-title text-center" style="margin-top: 60px;">2º Trimestre</h2>
+    <p class="section-text text-center" style="margin-bottom: 60px;">Em breve, novas atividades neste trimestre.</p>
+
+    <!-- 3º Trimestre -->
+    <h2 id="trimestre3" class="section-title text-center" style="margin-top: 60px;">3º Trimestre</h2>
+    <p class="section-text text-center" style="margin-bottom: 60px;">Em breve, novas atividades neste trimestre.</p>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+        hamburgerBtn.addEventListener('click', () => { menuOverlay.classList.add('active'); });
+        closeBtn.addEventListener('click', () => { menuOverlay.classList.remove('active'); });
+        menuOverlay.addEventListener('click', (e) => { if (e.target === menuOverlay) menuOverlay.classList.remove('active'); });
+    </script>
+</body>
+</html>

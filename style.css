@@ -1,0 +1,420 @@
+:root {
+    /* Paleta de Cores Escuras */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #171717;
+    --text-primary: #ededed;
+    --text-secondary: #a3a3a3;
+    --accent-color: #3b82f6; /* Um azul vibrante para dar destaque */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Seção Inicial (Hero) */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa 100% da altura da tela */
+    background: radial-gradient(circle at center, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(to right, #fff, var(--text-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Animação suave para o título */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Seção Quem Sou Eu */
+.about-section {
+    padding: 100px 20px;
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Espaço entre a foto e o texto */
+}
+
+/* Container da Foto */
+.about-image-wrapper {
+    flex: 1; /* Ocupa metade do espaço */
+    display: flex;
+    justify-content: flex-end;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--bg-secondary);
+    transition: transform 0.3s ease;
+}
+
+.about-image:hover {
+    transform: scale(1.02);
+}
+
+/* Conteúdo de Texto */
+.about-content {
+    flex: 1; /* Ocupa a outra metade */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Espaço entre título e parágrafos */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.section-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.skills-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5); /* Texto mais sutil (cinza foscado) */
+    line-height: 1.6;
+    border-left: 2px solid var(--accent-color); /* Uma barrinha lateral para dar um toque premium */
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+/* Responsividade: Para telas menores (celulares e tablets pequenos) */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-image-wrapper {
+        justify-content: center;
+    }
+
+    .about-content {
+        align-items: center;
+    }
+}
+
+/* Seção Apenas Texto (Sonhos e Objetivos) */
+.text-section {
+    padding: 100px 20px;
+    background-color: var(--bg-secondary); /* Usa um fundo um pouco diferente para destacar a quebra de seção */
+    display: flex;
+    justify-content: center;
+}
+
+.text-container {
+    max-width: 800px; /* Deixa o texto mais estreito para facilitar a leitura */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center; /* Centraliza o texto */
+}
+
+/* Utilitário para inverter a ordem no Flexbox */
+.about-container.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Garante que a foto invertida se alinhe corretamente ao lado oposto */
+.about-container.reverse .about-image-wrapper {
+    justify-content: flex-start;
+}
+
+/* No celular a ordem invertida deve voltar ao normal (foto em cima, texto em baixo) */
+@media (max-width: 768px) {
+    .about-container.reverse {
+        flex-direction: column;
+    }
+    .about-container.reverse .about-image-wrapper {
+        justify-content: center;
+    }
+}
+
+/* Seção: Portfólios Anteriores */
+.projects-section {
+    padding: 100px 20px;
+    background-color: var(--bg-secondary);
+    display: flex;
+    justify-content: center;
+}
+
+.projects-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-40 {
+    margin-bottom: 40px;
+}
+
+/* Grid para os projetos */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* Cartão do Projeto */
+.project-card {
+    background-color: var(--bg-primary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.project-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.project-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.project-link {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--accent-color);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.project-link:hover {
+    background-color: #2563eb; /* Azul um pouco mais escuro no hover */
+}
+
+/* ==================================================
+   MENU HAMBÚRGUER E SIDEBAR LATERAL
+   ================================================== */
+
+/* Botão Hambúrguer Fixo */
+.hamburger-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s;
+}
+
+.hamburger-btn:hover {
+    transform: scale(1.05);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+}
+
+/* Fundo Preto Transparente (Overlay) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Aba Lateral (Sidebar) */
+.side-menu {
+    position: absolute;
+    top: 0;
+    right: -350px; /* Começa escondido à direita fora da tela */
+    width: 100%;
+    max-width: 350px;
+    height: 100vh;
+    background-color: var(--bg-secondary);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    padding: 80px 40px;
+    transition: right 0.4s ease;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu-overlay.active .side-menu {
+    right: 0; /* Desliza para dentro da tela */
+}
+
+/* Botão Fechar (X) */
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 3rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Lista de Links do Menu */
+.menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.menu-links li a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+.menu-links li a:hover {
+    color: var(--accent-color);
+    padding-left: 10px; /* Pequeno pulinho para a direita ao passar o mouse */
+}
+
+/* ==================================================
+   PÁGINAS INTERNAS (MATÉRIAS)
+   ================================================== */
+
+.page-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 80px; /* Espaço para não encostar no botão do menu */
+    background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+    text-align: center;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Um botão discreto para voltar ao Início */
+.back-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    color: var(--accent-color);
+}

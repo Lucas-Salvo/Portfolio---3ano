@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linguagens - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="index.html" class="back-btn">&#8592; Voltar ao Início</a>
+
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="trimestres.html?materia=banco-de-dados">Banco de Dados</a></li>
+                <li><a href="trimestres.html?materia=modelagem">Modelagem de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="page-header">
+        <h1 class="page-title">Linguagens</h1>
+        <p class="page-subtitle">Acompanhe as minhas atividades e projetos realizados na área de Linguagens durante o 3º ano.</p>
+    </header>
+
+    <!-- 1º Trimestre -->
+    <h2 id="trimestre1" class="section-title text-center" style="margin-top: 60px;">1º Trimestre</h2>
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="imagens/GH.png" alt="Capa da Atividade" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Filosofia - A Paixão Segundo G.H.</h2>
+                <p class="section-text">A atividade consiste em um seminário de análise crítica e transdisciplinar da obra A Paixão Segundo G.H.. O objetivo é decompor a experiência radical da protagonista — o encontro com a barata e a subsequente crise existencial — através de diferentes áreas do saber, culminando na produção de uma "mini aula" expositiva.</p>
+                <p class="skills-text">
+                    <strong>Competências e Habilidades:</strong><br>
+                   H4 - Reconhecer a pluralidade de manifestações artísticas e culturais como forma de integração entre pessoas e entre diferentes grupos sociais e étnicos. <br>
+                   H22 - Produzir textos técnicos de acordo com uma estrutura estabelecida. 
+                </p>
+                <a href="https://canva.link/0ob1jdygsqsw6u0" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividade 2 (Invertida) -->
+    <section class="about-section" style="background-color: var(--bg-secondary);">
+        <div class="about-container reverse">
+            <div class="about-image-wrapper">
+                <img src="imagens/jogo-literario.png" alt="Jogo Literário" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Jogo Literário: Escolas Literárias</h2>
+                <p class="section-text">
+                    Revisar as características, autores e obras das escolas literárias brasileiras (do Quinhentismo ao Simbolismo) através da criação de jogos digitais interativos, promovendo o aprendizado colaborativo e o domínio das eras literárias.
+                </p>
+                <p class="skills-text">
+                    <strong>Competências e Habilidades:</strong><br>
+                    H15 - Produzir trabalhos individuais e coletivos, explorando materiais e técnicas ligados ao universo das composições artísticas e de práticas corporais.
+                </p>
+                <a href="https://canva.link/q2fp5df6eu4hd0x" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2º Trimestre -->
+    <h2 id="trimestre2" class="section-title text-center" style="margin-top: 60px;">2º Trimestre</h2>
+    <p class="section-text text-center" style="margin-bottom: 60px;">Em breve, novas atividades neste trimestre.</p>
+
+    <!-- 3º Trimestre -->
+    <h2 id="trimestre3" class="section-title text-center" style="margin-top: 60px;">3º Trimestre</h2>
+    <p class="section-text text-center" style="margin-bottom: 60px;">Em breve, novas atividades neste trimestre.</p>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+        hamburgerBtn.addEventListener('click', () => { menuOverlay.classList.add('active'); });
+        closeBtn.addEventListener('click', () => { menuOverlay.classList.remove('active'); });
+        menuOverlay.addEventListener('click', (e) => { if (e.target === menuOverlay) menuOverlay.classList.remove('active'); });
+    </script>
+</body>
+</html>
