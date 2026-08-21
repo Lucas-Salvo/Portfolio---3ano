@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática - 3º Trimestre - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="trimestres.html?materia=matematica" class="back-btn">&#8592; Voltar aos Trimestres</a>
+
+    <!-- Botão Hambúrguer (Fixo na tela) -->
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay e Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="banco-de-dados.html">Banco de Dados</a></li>
+                <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
+                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Cabeçalho da Matéria -->
+    <header class="page-header">
+        <h2 class="trimester-badge">3º Trimestre</h2>
+        <h1 class="page-title">Matemática</h1>
+        <p class="page-subtitle">Acompanhe as minhas atividades e projetos realizados na disciplina de Matemática durante o 3º trimestre do 3º ano.</p>
+    </header>
+
+    <!-- Atividade 1 -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="https://via.placeholder.com/500x350/171717/ededed?text=Imagem+Atividade+1" alt="Capa da Atividade" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Título da Atividade 1</h2>
+                <p class="section-text">
+                    Descrição da primeira atividade do 3º trimestre de Matemática. Explique o que foi desenvolvido, os conceitos aplicados e os objetivos alcançados.
+                </p>
+                <p class="skills-text">
+                    <strong>Competências e Habilidades:</strong><br>
+                    Insira aqui as competências e habilidades trabalhadas nesta atividade.
+                </p>
+                <a href="#" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividade 2 (Invertida) -->
+    <section class="about-section" style="background-color: var(--bg-secondary);">
+        <div class="about-container reverse">
+            <div class="about-image-wrapper">
+                <img src="https://via.placeholder.com/500x350/0a0a0a/ededed?text=Imagem+Atividade+2" alt="Imagem da Atividade" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Título da Atividade 2</h2>
+                <p class="section-text">
+                    Descrição da segunda atividade do 3º trimestre de Matemática. Explique o que foi desenvolvido, os conceitos aplicados e os objetivos alcançados.
+                </p>
+                <p class="skills-text">
+                    <strong>Competências e Habilidades:</strong><br>
+                    Insira aqui as competências e habilidades trabalhadas nesta atividade.
+                </p>
+                <a href="#" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        hamburgerBtn.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menuOverlay.classList.remove('active');
+        });
+
+        menuOverlay.addEventListener('click', (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática - 2º Trimestre - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="trimestres.html?materia=matematica" class="back-btn">&#8592; Voltar aos Trimestres</a>
+
+    <!-- Botão Hambúrguer (Fixo na tela) -->
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay e Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="banco-de-dados.html">Banco de Dados</a></li>
+                <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
+                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Cabeçalho da Matéria -->
+    <header class="page-header">
+        <h2 class="trimester-badge">2º Trimestre</h2>
+        <h1 class="page-title">Matemática</h1>
+        <p class="page-subtitle">Acompanhe as minhas atividades e projetos realizados na disciplina de Matemática durante o 2º trimestre do 3º ano.</p>
+    </header>
+
+    <!-- Atividade 1 -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="imagens/Redessocial.png" alt="Capa da Atividade" class="about-image">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Apresentação Estática</h2>
+                <p class="section-text">
+                    Nesta atividade, meu grupo e eu elaboramos um formulário para investigar o impacto e a quantidade de tempo que os alunos do SESI passam nas redes sociais. Coletamos os dados das respostas, organizamos as informações em gráficos e tabelas, e calculamos medidas estatísticas para apresentar uma análise detalhada sobre os hábitos digitais dos estudantes durante a nossa apresentação.
+                </p>
+                <p class="skills-text">
+                    <strong>Competências e Habilidades:</strong><br>
+                    C4 - Analisar e investigar  dados e informações de  natureza científica e  social, articulando diferentes áreas do conhecimento, compreendendo representações gráficas  e uso de modelos matemáticos, realizando  inferências, previsões e  tendências, para tomadas de decisão.
+                    <br>
+                    H 27 -Compreender informações estatísticas provenientes de naturezas distintas  (social, econômica, política ou científica) e formular juízos com base nessas  informações.
+                    <br>
+                    H 28 - Calcular medidas de tendência central e de dispersão de um conjunto de  dados para aplicá-las e analisá-las em situações diversas no contexto das  ciências, das tecnologias, das atividades pessoais e profissionais.
+                    <br>
+                    H 29- Construir tabelas e gráficos com recursos tecnológicos que permitam  simplificar cálculos, facilitar a leitura e a compreensão das informações, para  análise da realidade.
+                </p>
+                <a href="https://canva.link/x3uqr4uovvbktp2" class="project-link" style="align-self: flex-start; margin-top: 10px;">Ver Trabalho Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        hamburgerBtn.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menuOverlay.classList.remove('active');
+        });
+
+        menuOverlay.addEventListener('click', (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

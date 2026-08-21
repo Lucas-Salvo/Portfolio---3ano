@@ -385,6 +385,22 @@ body {
     text-align: center;
 }
 
+.trimester-badge {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 8px 22px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
 .page-title {
     font-size: 3.5rem;
     font-weight: 800;
@@ -416,5 +432,135 @@ body {
 }
 
 .back-btn:hover {
+    color: var(--accent-color);
+}
+
+/* ==================================================
+   ESTILOS ESPECÍFICOS PARA PROJETOS GRANDES E IOT
+   ================================================== */
+
+/* Bloco de Código */
+.code-container {
+    background-color: #0d1117;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.code-header {
+    background-color: #161b22;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-content {
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #58a6ff;
+    line-height: 1.5;
+}
+
+/* Grid para Fotos de IoT (Protótipo + Montagem Física) */
+.iot-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.iot-gallery-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.iot-gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.iot-gallery-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .iot-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Caixa de Destaque / Solução / Justificativa */
+.info-box {
+    background-color: rgba(59, 130, 246, 0.08);
+    border-left: 3px solid var(--accent-color);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 12px 0;
+}
+
+.info-box-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 6px;
+}
+
+.info-box-text {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Container de Projeto Grande (BP Promotora) */
+.large-project-container {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background-color: var(--bg-secondary);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #24292e;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    align-self: flex-start;
+}
+
+.github-btn:hover {
+    background-color: #2f363d;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     color: var(--accent-color);
 }

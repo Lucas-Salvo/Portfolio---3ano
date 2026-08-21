@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet das Coisas (IoT) - 2º Trimestre - Portfolio Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="trimestres.html?materia=iot" class="back-btn">&#8592; Voltar aos Trimestres</a>
+
+    <!-- Botão Hambúrguer (Fixo na tela) -->
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay e Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="banco-de-dados.html">Banco de Dados</a></li>
+                <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
+                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Cabeçalho da Matéria -->
+    <header class="page-header">
+        <h2 class="trimester-badge">2º Trimestre</h2>
+        <h1 class="page-title">Internet das Coisas (IoT)</h1>
+        <p class="page-subtitle">Acompanhe os projetos práticos de circuitos, microcontroladores e automação desenvolvidos durante o 2º trimestre.</p>
+    </header>
+
+    <!-- ==================================================
+         ATIVIDADE 1: ACENDER LED
+         ================================================== -->
+    <section class="about-section">
+        <div class="large-project-container">
+            <h2 class="section-title">Atividade 1: Acender LED</h2>
+            
+            <p class="section-text">
+                <strong>Descrição:</strong> Circuito básico de introdução aos microcontroladores e eletrônica digital, configurando portas de saída digitais (GPIO) para acionar um diodo emissor de luz (LED) com resistor limitador de corrente.
+            </p>
+
+            <!-- Galeria: Protótipo e Montagem Física -->
+            <div class="iot-gallery">
+                <div class="iot-gallery-item">
+                    <img src="imagens/Led ascender.png" alt="Protótipo Acender LED">
+                    <span class="iot-gallery-label">Protótipo / Simulação</span>
+                </div>
+                <div class="iot-gallery-item">
+                    <img src="https://via.placeholder.com/600x400/171717/ededed?text=Foto+da+Montagem+Física" alt="Montagem Física Acender LED">
+                    <span class="iot-gallery-label">Foto da Montagem Física</span>
+                </div>
+            </div>
+
+            <!-- Justificativa -->
+            <div class="info-box">
+                <div class="info-box-title">Justificativa do Projeto:</div>
+                <div class="info-box-text">
+                    Compreender o funcionamento do fluxo de corrente, dimensionamento de resistores pela Lei de Ohm e comandos básicos de inicialização e controle digital (pinMode, digitalWrite e delay) essenciais para qualquer projeto em IoT.
+                </div>
+            </div>
+
+            <!-- Código Fonte -->
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Código Fonte (C++ / Arduino IDE)</span>
+                </div>
+                <pre class="code-content"><code>int pushbutton = 12;
+int led = 11;
+
+bool estadoLed = LOW;
+bool ultimoEstadoBotao = HIGH;
+
+void setup()
+{
+  pinMode(pushbutton, INPUT_PULLUP);
+  pinMode(led, OUTPUT);
+
+  digitalWrite(led, LOW);
+}
+
+void loop()
+{
+  bool estadoBotao = digitalRead(pushbutton);
+
+  if (ultimoEstadoBotao == HIGH && estadoBotao == LOW)
+  {
+    estadoLed = !estadoLed;
+    digitalWrite(led, estadoLed);
+    delay(200);
+  }
+
+  ultimoEstadoBotao = estadoBotao;
+
+}
+</code></pre>
+            </div>
+
+            <!-- Habilidades Desenvolvidas -->
+            <div class="skills-text">
+                <strong>Competências e Habilidades Desenvolvidas:</strong><br>
+                Identificação de componentes eletrônicos, leitura de esquemáticos básicos, configuração de portas GPIO digitais e estruturação do ciclo de execução (setup e loop).
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================
+         ATIVIDADE 2: SEMÁFORO (Invertida/Fundo Secundário)
+         ================================================== -->
+    <section class="about-section" style="background-color: var(--bg-primary);">
+        <div class="large-project-container" style="background-color: var(--bg-secondary);">
+            <h2 class="section-title">Atividade 2: Semáforo</h2>
+            
+            <p class="section-text">
+                <strong>Descrição:</strong> Desenvolvimento de um sistema sequencial de controle de tráfego que simula a temporização e transição de estados de um semáforo real (Vermelho, Amarelo e Verde) utilizando saídas digitais sincronizadas.
+            </p>
+
+            <!-- Galeria: Protótipo e Montagem Física -->
+            <div class="iot-gallery">
+                <div class="iot-gallery-item">
+                    <img src="imagens/Semaforo.png" alt="Protótipo Semáforo">
+                    <span class="iot-gallery-label">Protótipo / Simulação</span>
+                </div>
+                <div class="iot-gallery-item">
+                    <img src="https://via.placeholder.com/600x400/0a0a0a/ededed?text=Foto+da+Montagem+Semáforo" alt="Montagem Física Semáforo">
+                    <span class="iot-gallery-label">Foto da Montagem Física</span>
+                </div>
+            </div>
+
+            <!-- Justificativa -->
+            <div class="info-box">
+                <div class="info-box-title">Justificativa do Projeto:</div>
+                <div class="info-box-text">
+                    Aplicar lógica sequencial de automação e controle temporal para múltiplos atuadores simultâneos, simulando a segurança viária e a temporização necessária para fluxo seguro de pedestres e veículos.
+                </div>
+            </div>
+
+            <!-- Código Fonte -->
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Código Fonte (C++ / Arduino IDE)</span>
+                </div>
+                <pre class="code-content"><code>int amarelo = 9;
+int vermelho = 8;
+int verde = 7;
+
+void setup()
+{
+  pinMode(vermelho, OUTPUT);
+  pinMode(amarelo, OUTPUT);
+  pinMode(verde, OUTPUT);
+}
+
+void loop()
+{
+  
+  digitalWrite(vermelho, HIGH);
+  delay(3000);
+  digitalWrite(vermelho, LOW);
+
+  digitalWrite(amarelo, HIGH);
+  delay(1000);
+  digitalWrite(amarelo, LOW);
+
+  digitalWrite(verde, HIGH);
+  delay(3000);
+  digitalWrite(verde, LOW);
+  
+}
+</code></pre>
+            </div>
+
+            <!-- Habilidades Desenvolvidas -->
+            <div class="skills-text">
+                <strong>Competências e Habilidades Desenvolvidas:</strong><br>
+                Controle de múltiplos dispositivos de saída em paralelo, temporização e máquina de estados básica em sistemas embarcados.
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================
+         ATIVIDADE 3: CONTROLE DE LED COM BOTÃO (TOGGLE)
+         ================================================== -->
+    <section class="about-section">
+        <div class="large-project-container">
+            <h2 class="section-title">Atividade 3: Controle de LED com Botão - Desafio Lógica Toggle</h2>
+            
+            <p class="section-text">
+                <strong>Descrição:</strong> Implementação de uma chave liga/desliga eletrônica com botão tipo Push-Button (lógica Toggle). A cada clique no botão, o estado do LED é alternado (se está aceso apaga, se está apagado acende), utilizando tratamento de leitura digital e debounce.
+            </p>
+
+            <!-- Galeria: Protótipo e Montagem Física -->
+            <div class="iot-gallery">
+                <div class="iot-gallery-item">
+                    <img src="imagens/Toggle.png" alt="Protótipo Toggle">
+                    <span class="iot-gallery-label">Protótipo / Simulação</span>
+                </div>
+                <div class="iot-gallery-item">
+                    <img src="imagens/led toggle.jpg" alt="Montagem Física Toggle">
+                    <span class="iot-gallery-label">Foto da Montagem Física</span>
+                </div>
+            </div>
+
+            <!-- Justificativa -->
+            <div class="info-box">
+                <div class="info-box-title">Justificativa do Projeto:</div>
+                <div class="info-box-text">
+                    Diferenciar entradas digitais com resistores de Pull-Up/Pull-Down, armazenar variáveis de estado na memória e resolver o problema de repique mecânico (debounce) para criar acionamentos precisos em interfaces homem-máquina.
+                </div>
+            </div>
+
+            <!-- Código Fonte -->
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Código Fonte (C++ / Arduino IDE)</span>
+                </div>
+                <pre class="code-content"><code>int pushbutton = 12;
+int led = 11;
+
+bool estadoLed = LOW;
+bool ultimoEstadoBotao = HIGH;
+  
+void setup()
+{
+  pinMode(pushbutton, INPUT_PULLUP);
+  pinMode(led, OUTPUT);
+  
+  digitalWrite(led, LOW);
+}
+
+void loop()
+{
+bool estadoBotao = digitalRead(pushbutton);
+ 
+  if (ultimoEstadoBotao == HIGH && estadoBotao == LOW) {
+    estadoLed = !estadoLed;
+    digitalWrite(led, estadoLed);
+    delay(200);
+}
+ultimoEstadoBotao = estadoBotao;     
+      
+}
+</code></pre>
+            </div>
+
+            <!-- Habilidades Desenvolvidas -->
+            <div class="skills-text">
+                <strong>Competências e Habilidades Desenvolvidas:</strong><br>
+                Leitura de sensores e atuadores digitais (INPUT/OUTPUT), manipulação de variáveis booleanas de estado, lógica de borda de subida e filtragem de ruído mecânico (debounce).
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        hamburgerBtn.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menuOverlay.classList.remove('active');
+        });
+
+        menuOverlay.addEventListener('click', (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

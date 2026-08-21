@@ -56,6 +56,31 @@
 <body>
     <a href="index.html" class="back-btn">&#8592; Voltar ao Início</a>
 
+    <!-- Botão Hambúrguer (Fixo na tela) -->
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay e Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="banco-de-dados.html">Banco de Dados</a></li>
+                <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
+                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
     <div class="trimestres-container">
         <h1 class="page-title" id="materiaTitle">Matéria</h1>
         <p class="page-subtitle">Selecione qual trimestre você deseja acessar para ver as atividades:</p>
@@ -77,12 +102,31 @@
     </div>
 
     <script>
+        // Menu hambúrguer
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        hamburgerBtn.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menuOverlay.classList.remove('active');
+        });
+
+        menuOverlay.addEventListener('click', (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove('active');
+            }
+        });
+
         // Lê qual matéria foi clicada na URL (ex: trimestres.html?materia=matematica)
         const urlParams = new URLSearchParams(window.location.search);
         let materia = urlParams.get('materia');
         
         if (!materia) {
-            materia = 'index'; 
+            materia = 'matematica'; 
         }
 
         // Títulos formatados
@@ -91,18 +135,27 @@
             'humanas': 'Humanas',
             'naturezas': 'Naturezas',
             'linguagens': 'Linguagens',
-            'iot': 'Internet das Coisas (IoT)',
-            'banco-de-dados': 'Banco de Dados',
-            'modelagem': 'Modelagem de Sistemas'
+            'iot': 'Internet das Coisas (IoT)'
         };
 
         // Altera o título da página
         document.getElementById('materiaTitle').textContent = titulos[materia] || 'Matéria';
 
-        // Configura os links dos botões para ir para a página da matéria e rolar até o trimestre certo (usando #)
-        document.getElementById('btnT1').href = materia + '.html#trimestre1';
-        document.getElementById('btnT2').href = materia + '.html#trimestre2';
-        document.getElementById('btnT3').href = materia + '.html#trimestre3';
+        // Configura os links dos botões para abrir as páginas separadas de cada trimestre
+        const btnT1 = document.getElementById('btnT1');
+        const btnT2 = document.getElementById('btnT2');
+        const btnT3 = document.getElementById('btnT3');
+
+        btnT1.href = materia + '-1.html';
+        btnT2.href = materia + '-2.html';
+
+        if (materia === 'iot') {
+            // IoT possui apenas 1º e 2º trimestre
+            btnT3.style.display = 'none';
+        } else {
+            btnT3.href = materia + '-3.html';
+            btnT3.style.display = 'flex';
+        }
     </script>
 </body>
 </html>
