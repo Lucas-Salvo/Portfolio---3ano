@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Lucas C. Salvo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Botão Hambúrguer (Fixo na tela) -->
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay e Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="side-menu">
+            <button class="close-btn" id="closeBtn" aria-label="Fechar menu">&times;</button>
+            <ul class="menu-links">
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="trimestres.html?materia=matematica">Matemática</a></li>
+                <li><a href="trimestres.html?materia=humanas">Humanas</a></li>
+                <li><a href="trimestres.html?materia=naturezas">Naturezas</a></li>
+                <li><a href="trimestres.html?materia=linguagens">Linguagens</a></li>
+                <li><a href="trimestres.html?materia=iot">IoT</a></li>
+                <li><a href="banco-de-dados.html">Banco de Dados</a></li>
+                <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
+                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="hero-section">
+        <h1 class="main-title">Portfolio - Lucas C. Salvo</h1>
+    </header>
+
+    <!-- Seção: Quem Sou Eu -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="imagens/IMG-20260412-WA0008.jpg" alt="Foto de Lucas" class="about-image">
+            </div>
+
+            <!-- Lado Direito: Conteúdo e Textos -->
+            <div class="about-content">
+                <h2 class="section-title">Quem sou eu?</h2>
+                
+                <p class="section-text">
+                    Eu, Lucas Correia Salvo nasci em 6 de abril de 2008, em Florianópolis, Santa Catarina. Cresci na Barra da Lagoa, e desde cedo me interessei por programação e videogames.
+                </p>
+
+                <p class="section-text">
+                      Formado inicialmente na escola Guroo,  eu completei o ensino fundamental até o 9º ano, minha matéria favorita era história, em seguida, ingressei no SENAI, onde comecei a me aprofundar em meus interesses em tecnologia e programação. 
+                </p>
+
+                 <p class="section-text">
+                      Em 2024, um grande momento na minha vida aconteceu: o nascimento do meu irmãozinho Matheus. O pequeno Matheus trouxe uma nova alegria e mais motivação para mim crescer como pessoa. 
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Sonhos e Objetivos -->
+    <section class="text-section">
+        <div class="text-container">
+            <h2 class="section-title">Sonhos e Objetivos</h2>
+            <p class="section-text">
+                No futuro, pretendo começar uma carreira na área de Tecnologia da Informação (TI). Pois sempre gostei de mexer com computadores e jogar jogos eletrônicos, meu pai também trabalha nessa área e isso me incentiva a buscar algo parecido, mesmo que talvez a área da programação não seja o meu ideal. Nesse momento ainda estudo outras áreas na TI porque é com isso que anseio trabalhar. Também tenho o desejo de viajar bastante, e eu vejo somente oportunidades para conquistar cada vez mais.
+            </p>
+        </div>
+    </section>
+
+    <!-- Seção: Currículo Vitae -->
+    <section class="about-section">
+        <div class="about-container reverse">
+            <div class="about-image-wrapper">
+                <img src="imagens/curriculo-lucas.png" alt="Currículo de Lucas" class="about-image">
+            </div>
+
+            <div class="about-content">
+                <h2 class="section-title">Currículo Vitae</h2>
+                
+                <p class="section-text">
+                    O Currículo Vitae é onde eu pude descrever as minhas melhores características e habilidades no mundo do trabalho e demonstrar meu verdadeiro potencial.
+                </p>
+                <a href="https://docs.google.com/document/d/1B8P_oavk00ABA-w9vVmHNlThxCLrc5J7kBlrOcQP8so/edit?usp=sharing" target="_blank" class="project-link" style="align-self: flex-start; margin-top: 10px;">
+                    Acessar Currículo Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Portfólios Anteriores -->
+    <section class="projects-section">
+        <div class="projects-container">
+            <h2 class="section-title text-center">Portfólios Anteriores</h2>
+            <p class="section-text text-center mb-40">
+                Acesse abaixo os meus portfólios desenvolvidos anteriormente em outras plataformas.
+            </p>
+            
+            <div class="projects-grid">
+                <!-- Portfólio 1: Canva -->
+                <div class="project-card">
+                    <!-- Coloque a imagem de capa do seu portfolio do canva aqui -->
+                    <img src="imagens/portfolio-canva.png" alt="Capa do Portfólio no Canva" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Portfólio - Canva</h3>
+                        <p class="project-desc">Meu primeiro portfólio desenvolvido utilizando a ferramenta Canva.</p>
+                        <!-- Substitua o '#' pelo link real do seu canva -->
+                        <a href="https://canva.link/jtz13pq6892l3cz" target="_blank" class="project-link">Acessar Canva</a>
+                    </div>
+                </div>
+
+                <!-- Portfólio 2: Google Sites -->
+                <div class="project-card">
+                    <img src="imagens/portfolio-google-sites.png" alt="Capa do Portfólio no Google Sites" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Portfólio - Google Sites</h3>
+                        <p class="project-desc">Portfólio desenvolvido através da plataforma do Google Sites.</p>
+                        <a href="https://sites.google.com/estudante.sesisenai.org.br/lscs/introdu%C3%A7%C3%A3o" target="_blank" class="project-link">Acessar Google Sites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script para funcionamento do Menu Hambúrguer -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        // Abrir Menu
+        hamburgerBtn.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+        });
+
+        // Fechar Menu (botão X)
+        closeBtn.addEventListener('click', () => {
+            menuOverlay.classList.remove('active');
+        });
+
+        // Fechar Menu ao clicar fora da aba lateral
+        menuOverlay.addEventListener('click', (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
