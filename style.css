@@ -334,7 +334,7 @@ body {
     height: 100%;
     background-color: rgba(0, 0, 0, 0.72);
     backdrop-filter: blur(5px);
-    z-index: 999;
+    z-index: 1001; /* acima do botão hambúrguer, para o X do menu poder ser clicado */
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -371,11 +371,6 @@ body {
     overflow-x: hidden;
 
     transition: right 0.4s ease;
-<<<<<<< ours
-    border-left: 1px solid rgba(255, 255, 255, 0.05);
-    overflow-y: auto;
-=======
->>>>>>> theirs
 }
 
 .menu-overlay.active .side-menu {
@@ -425,27 +420,17 @@ body {
     list-style: none;
     display: flex;
     flex-direction: column;
-<<<<<<< ours
-    gap: 18px;
-    margin-top: 20px;
-=======
     gap: 8px;
     margin: 0;
     padding: 0;
->>>>>>> theirs
 }
 
 .menu-links li a {
     display: block;
     text-decoration: none;
-<<<<<<< ours
-    color: var(--text-secondary);
-    font-size: 1.3rem;
-=======
 
     color: #d1d1d1;
     font-size: 1.4rem;
->>>>>>> theirs
     font-weight: 600;
     line-height: 1.35;
 
@@ -703,7 +688,6 @@ body {
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     color: var(--accent-color);
-<<<<<<< ours
 }
 
 /* Títulos longos (ex.: "Desenvolvimento de Sistemas") não estouram a tela no celular */
@@ -742,6 +726,3 @@ body {
     padding: 4px 10px;
     border-radius: 999px;
 }
-=======
-}
->>>>>>> theirs
