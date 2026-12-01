@@ -76,7 +76,10 @@
                 <li><a href="trimestres.html?materia=iot">IoT</a></li>
                 <li><a href="banco-de-dados.html">Banco de Dados</a></li>
                 <li><a href="modelagem.html">Modelagem de Sistemas</a></li>
-                <li><a href="programacao-desenvolvimento-sistemas.html">Programação e Des. de Sistemas</a></li>
+                <li><a href="trimestres.html?materia=desenvolvimento">Desenvolvimento de Sistemas</a></li>
+                <li><a href="implantacao-sistemas.html">Implantação de Sistemas</a></li>
+                <li><a href="manutencao-sistemas.html">Manutenção de Sistemas</a></li>
+                <li><a href="teste-sistemas.html">Teste de Sistemas</a></li>
             </ul>
         </nav>
     </div>
@@ -135,27 +138,30 @@
             'humanas': 'Humanas',
             'naturezas': 'Naturezas',
             'linguagens': 'Linguagens',
-            'iot': 'Internet das Coisas (IoT)'
+            'iot': 'Internet das Coisas (IoT)',
+            'desenvolvimento': 'Desenvolvimento de Sistemas'
         };
+
+        // Página de cada trimestre (null = a matéria não teve aula naquele trimestre)
+        const paginas = {
+            'iot': [materia + '-1.html', materia + '-2.html', null],
+            'desenvolvimento': [null, 'programacao-desenvolvimento-sistemas.html', 'programacao-desenvolvimento-sistemas-3.html']
+        };
+        const links = paginas[materia] || [materia + '-1.html', materia + '-2.html', materia + '-3.html'];
 
         // Altera o título da página
         document.getElementById('materiaTitle').textContent = titulos[materia] || 'Matéria';
 
-        // Configura os links dos botões para abrir as páginas separadas de cada trimestre
-        const btnT1 = document.getElementById('btnT1');
-        const btnT2 = document.getElementById('btnT2');
-        const btnT3 = document.getElementById('btnT3');
-
-        btnT1.href = materia + '-1.html';
-        btnT2.href = materia + '-2.html';
-
-        if (materia === 'iot') {
-            // IoT possui apenas 1º e 2º trimestre
-            btnT3.style.display = 'none';
-        } else {
-            btnT3.href = materia + '-3.html';
-            btnT3.style.display = 'flex';
-        }
+        // Configura os botões: mostra só os trimestres que existem
+        ['btnT1', 'btnT2', 'btnT3'].forEach((id, i) => {
+            const btn = document.getElementById(id);
+            if (links[i]) {
+                btn.href = links[i];
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
     </script>
 </body>
 </html>
